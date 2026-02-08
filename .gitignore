@@ -5,3 +5,14 @@ FrontOffice/images/
 *.rar
 *.mp4
 
+# PHP / Symfony
+/symfony-app/vendor/
+/symfony-app/var/
+/symfony-app/.env.local
+/symfony-app/.env.local.php
+/symfony-app/.env.tests.local
+/symfony-app/public/bundles/
+
+# OS
+.DS_Store
+Thumbs.db

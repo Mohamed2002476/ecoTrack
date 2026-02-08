@@ -313,7 +313,7 @@
 							<nav id="menu" class="nav-main" role="navigation">
 								<ul class="nav nav-main">
 									<li>
-										<a href="index.html">
+										<a href="index.php">
 											<i class="fa fa-home" aria-hidden="true"></i>
 											<span>Dashboard</span>
 										</a>
@@ -836,6 +836,14 @@ document.addEventListener("DOMContentLoaded", function() {
 					<header class="page-header">
 						<h2>Tableau X</h2>
 					
+
+
+
+
+
+
+
+
 						<div class="right-wrapper pull-right">
 							<ol class="breadcrumbs">
 								<li>
