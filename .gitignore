@@ -1,18 +1,20 @@
-FrontOffice/images/
-*.eps
-*.psd
-*.zip
-*.rar
-*.mp4
 
-# PHP / Symfony
-/symfony-app/vendor/
-/symfony-app/var/
-/symfony-app/.env.local
-/symfony-app/.env.local.php
-/symfony-app/.env.tests.local
-/symfony-app/public/bundles/
+###> symfony/framework-bundle ###
+/.env.local
+/.env.local.php
+/.env.*.local
+/config/secrets/prod/prod.decrypt.private.php
+/public/bundles/
+/var/
+/vendor/
+###< symfony/framework-bundle ###
 
-# OS
-.DS_Store
-Thumbs.db
+###> phpunit/phpunit ###
+/phpunit.xml
+/.phpunit.cache/
+###< phpunit/phpunit ###
+
+###> symfony/asset-mapper ###
+/public/assets/
+/assets/vendor/
+###< symfony/asset-mapper ###

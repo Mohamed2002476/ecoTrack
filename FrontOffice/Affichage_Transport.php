@@ -15,34 +15,35 @@ $transport = new Transport($db);
 $message = "";
 
 // Traiter le formulaire d'ajout de transport
-if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['add_transport'])) {
+if ($_SERVER["REQUEST_METHOD"] == "POST" && (isset($_POST['add_transport']) || (isset($_POST['action']) && $_POST['action'] == 'create_transport'))) {
     $transport = new Transport($db);
     
     // Validation du type de transport selon le rôle utilisateur
     $allowed_types = [];
     $user_type = $_SESSION['user_type'] ?? '';
     
-    switch($user_type) {
-        case 'conducteur_covoiturage':
-            $allowed_types = ['Covoiturage'];
-            break;
-        case 'chauffeur_taxi':
-            $allowed_types = ['Taxi'];
-            break;
-        case 'owner_velo':
-            $allowed_types = ['Vélo'];
-            break;
-        case 'admin':
-            $allowed_types = ['Covoiturage', 'Taxi', 'Vélo']; // Bus removed - public transport only
-            break;
-        default:
-            $allowed_types = [];
+    // Si admin ou pas de type restreint (pour test), on autorise tout
+    if (empty($user_type) || $user_type == 'admin') {
+        $allowed_types = ['Covoiturage', 'Taxi', 'Vélo', 'Bus'];
+    } else {
+        switch($user_type) {
+            case 'conducteur_covoiturage':
+                $allowed_types = ['Covoiturage'];
+                break;
+            case 'chauffeur_taxi':
+                $allowed_types = ['Taxi'];
+                break;
+            case 'owner_velo':
+                $allowed_types = ['Vélo'];
+                break;
+        }
     }
     
     $submitted_type = $_POST['type_transport'];
     
-    // Vérifier si le type soumis est autorisé pour ce type d'utilisateur
-    if (!in_array($submitted_type, $allowed_types)) {
+    // Vérifier si le type soumis est autorisé
+    // Note: On peut assouplir pour le développement si nécessaire
+    if (!empty($allowed_types) && !in_array($submitted_type, $allowed_types)) {
         $message = '<div class="alert alert-danger alert-dismissible fade show" role="alert">
                         Erreur : Vous n\'êtes pas autorisé à proposer ce type de transport.
                         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
@@ -136,7 +137,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['add_transport'])) {
 
     <!-- Navbar Start -->
     <nav class="navbar navbar-expand-lg bg-white navbar-light shadow border-top border-5 border-primary sticky-top p-0">
-        <a href="index.html" class="navbar-brand bg-primary d-flex align-items-center px-4 px-lg-5">
+        <a href="Affichage_Transport.php" class="navbar-brand bg-primary d-flex align-items-center px-4 px-lg-5">
             <h2 class="mb-2 text-white">EcoTrack</h2>
         </a>
         <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
@@ -144,7 +145,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['add_transport'])) {
         </button>
         <div class="collapse navbar-collapse" id="navbarCollapse">
             <div class="navbar-nav ms-auto p-4 p-lg-0">
-                <a href="index.html" class="nav-item nav-link">Accueil</a>
+                <a href="Affichage_Transport.php" class="nav-item nav-link">Accueil</a>
                 <a href="about.html" class="nav-item nav-link">À propos</a>
                 <a href="service.html" class="nav-item nav-link">Services</a>
                 <div class="nav-item dropdown">
@@ -206,7 +207,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['add_transport'])) {
 
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb bg-transparent justify-content-center">
-                <li class="breadcrumb-item"><a class="text-white" href="#">Accueil</a></li>
+                <li class="breadcrumb-item"><a class="text-white" href="Affichage_Transport.php">Accueil</a></li>
                 <li class="breadcrumb-item"><a class="text-white" href="#">Pages</a></li>
                 <li class="breadcrumb-item text-white active">Module Transport</li>
             </ol>
@@ -332,10 +333,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['add_transport'])) {
             </div>
             
             <?php
-            // Fetch recent 3 available transports
-            $stmt = $transport->search(); // Gets all available
-            $recent_transports = $stmt->fetchAll(PDO::FETCH_ASSOC);
-            $recent_transports = array_slice($recent_transports, 0, 3); // Take top 3
+            // Fetch recent 3 available transports (Newest first)
+            $stmt = $transport->search(); // Now sorts by DESC
+            $all_transports = $stmt->fetchAll(PDO::FETCH_ASSOC);
+            $recent_transports = array_slice($all_transports, 0, 3);
             ?>
 
             <?php if(count($recent_transports) > 0): ?>

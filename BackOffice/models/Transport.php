@@ -22,6 +22,7 @@ class Transport {
     public $couleur;
     public $place_dispo;
     public $statut;
+    public $id_user;
 
     /**
      * Constructeur
@@ -57,10 +58,10 @@ class Transport {
     public function create() {
         $query = "INSERT INTO " . $this->table_name . " 
                   (type_transport, depart, destination, date_heure_depart, date_heure_arrivee, 
-                   tarif, commentaire, matricule_voiture, marque, couleur, place_dispo, statut)
+                   tarif, commentaire, matricule_voiture, marque, couleur, place_dispo, statut, id_user)
                   VALUES 
                   (:type_transport, :depart, :destination, :date_heure_depart, :date_heure_arrivee,
-                   :tarif, :commentaire, :matricule_voiture, :marque, :couleur, :place_dispo, :statut)";
+                   :tarif, :commentaire, :matricule_voiture, :marque, :couleur, :place_dispo, :statut, :id_user)";
 
         $stmt = $this->conn->prepare($query);
 
@@ -82,6 +83,7 @@ class Transport {
         $stmt->bindParam(':couleur', $this->couleur);
         $stmt->bindParam(':place_dispo', $this->place_dispo);
         $stmt->bindParam(':statut', $this->statut);
+        $stmt->bindParam(':id_user', $this->id_user);
 
         if($stmt->execute()) {
             return true;
@@ -105,7 +107,8 @@ class Transport {
                       marque = :marque,
                       couleur = :couleur,
                       place_dispo = :place_dispo,
-                      statut = :statut
+                      statut = :statut,
+                      id_user = :id_user
                   WHERE id_transport = :id";
 
         $stmt = $this->conn->prepare($query);
@@ -129,6 +132,7 @@ class Transport {
         $stmt->bindParam(':couleur', $this->couleur);
         $stmt->bindParam(':place_dispo', $this->place_dispo);
         $stmt->bindParam(':statut', $this->statut);
+        $stmt->bindParam(':id_user', $this->id_user);
         $stmt->bindParam(':id', $this->id_transport);
 
         if($stmt->execute()) {
@@ -171,7 +175,7 @@ class Transport {
             $query .= " AND DATE(date_heure_depart) = :date";
         }
         
-        $query .= " AND (statut = 'disponible' OR statut IS NULL) ORDER BY date_heure_depart ASC";
+        $query .= " AND (statut = 'disponible' OR statut IS NULL) ORDER BY date_heure_depart DESC";
         
         $stmt = $this->conn->prepare($query);
         

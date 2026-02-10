@@ -1,20 +1,11 @@
 <?php
-/**
- * EcoTrack - Configuration de la base de données
- * Connexion PDO à MySQL
- */
-
 class Database {
     private $host = "localhost";
     private $db_name = "ecotrack";
     private $username = "root";
     private $password = "";
-    private $conn;
+    public $conn;
 
-    /**
-     * Obtenir la connexion à la base de données
-     * @return PDO|null
-     */
     public function getConnection() {
         $this->conn = null;
 
@@ -24,12 +15,12 @@ class Database {
                 $this->username,
                 $this->password
             );
-            
+
             // Configuration PDO
             $this->conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
             $this->conn->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
             $this->conn->setAttribute(PDO::ATTR_EMULATE_PREPARES, false);
-            
+
         } catch(PDOException $exception) {
             echo "Erreur de connexion: " . $exception->getMessage();
         }

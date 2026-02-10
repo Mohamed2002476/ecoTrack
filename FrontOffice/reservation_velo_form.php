@@ -40,6 +40,9 @@ $message = "";
 
 // Traiter le formulaire de réservation
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['reserver_velo'])) {
+    $duree_type = isset($_POST['duree_type']) ? $_POST['duree_type'] : "";
+    $duree_quantite = isset($_POST['duree_quantite']) ? intval($_POST['duree_quantite']) : 0;
+
     // Validation côté serveur (Exigence Prof: pas de contrôle HTML/JS uniquement)
     $errors = [];
     if (empty($duree_type) || !in_array($duree_type, ['heure', 'jour', 'semaine'])) {
